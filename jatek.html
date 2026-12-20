@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ovis Varázsló Világ</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+    html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: #7dd3fc; color: #0f172a; font-family: Arial, Helvetica, sans-serif; }
+    button { font-family: Arial, Helvetica, sans-serif; border: 0; cursor: pointer; }
+    .app { min-height: 100vh; background: #7dd3fc; }
+    .top {
+      background: #f59e0b; border-bottom: 5px solid #b45309; padding: 8px 12px;
+      display: -webkit-box; display: -webkit-flex; display: flex;
+      -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+      -webkit-box-pack: justify; -webkit-justify-content: space-between; justify-content: space-between;
+    }
+    .brand { color: #fff; font-size: 20px; font-weight: 900; text-shadow: 0 2px 0 rgba(0,0,0,.2); }
+    .top button { min-height: 44px; padding: 8px 12px; border-radius: 16px; font-size: 15px; font-weight: 800; margin-left: 6px; }
+    .top > div:last-child { white-space: nowrap; }
+    .btn-sound { background: #fff; color: #0f172a; border-bottom: 4px solid #cbd5e1; }
+    .btn-menu { background: #ef4444; color: #fff; border-bottom: 4px solid #991b1b; }
+    .wrap { padding: 10px; max-width: 980px; margin: 0 auto; }
+    .hero {
+      background: #fff; border: 6px solid #fbbf24; border-radius: 24px; padding: 12px; text-align: center; margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 24px; color: #c2410c; }
+    .hero p { margin: 0; font-weight: 700; color: #334155; }
+    .hero .parent-link { margin-top: 8px; font-size: 13px; }
+    .hero .parent-link a { color: #c2410c; text-decoration: underline; }
+    .grid { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -6px; }
+    .cell { width: 50%; padding: 6px; }
+    .game-btn {
+      width: 100%; min-height: 112px; border-radius: 22px; color: #fff; padding: 10px 8px;
+      box-shadow: 0 8px 0 rgba(0,0,0,.12);
+    }
+    .game-btn .ico { font-size: 32px; line-height: 1; display: block; margin-bottom: 6px; }
+    .game-btn .ttl { display: block; font-size: 17px; font-weight: 900; }
+    .game-btn .sub { display: block; margin-top: 3px; font-size: 12px; font-weight: 700; }
+    .c1 { background: #f97316; } .c2 { background: #8b5cf6; } .c3 { background: #2563eb; }
+    .c4 { background: #16a34a; } .c5 { background: #db2777; } .c6 { background: #0d9488; }
+    .c7 { background: #ea580c; } .c8 { background: #4f46e5; } .c9 { background: #0891b2; } .c10 { background: #be185d; }
+    .panel { background: #fff; border-radius: 24px; padding: 12px; border: 6px solid #f59e0b; }
+    .panel h2 { margin: 0 0 8px; text-align: center; font-size: 22px; }
+    .row { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; }
+    .chip { margin: 4px; min-height: 44px; padding: 8px 12px; border-radius: 16px; font-size: 16px; font-weight: 900; background: #e2e8f0; color: #334155; }
+    .chip.on { background: #f97316; color: #fff; }
+    .big-card {
+      width: 280px; min-height: 250px; margin: 8px auto; border-radius: 24px; background: #fff7ed;
+      border: 6px solid #fb923c; text-align: center; padding: 10px;
+    }
+    .big-card .ch { display: block; font-size: 64px; font-weight: 900; color: #ea580c; line-height: 1; }
+    .big-card .pic { width: 128px; height: 128px; margin: 4px auto; }
+    .big-card .pic svg { width: 128px; height: 128px; display: block; }
+    .big-card .wd { display: block; margin-top: 4px; font-size: 24px; font-weight: 800; }
+    .keys { max-height: 240px; overflow-y: auto; background: #fffbeb; border: 4px dashed #fdba74; border-radius: 16px; padding: 6px; }
+    .k { width: 20%; float: left; padding: 4px; }
+    .k button { width: 100%; min-height: 50px; border-radius: 14px; background: #f97316; color: #fff; font-size: 20px; font-weight: 900; }
+    .k button.on { background: #e11d48; }
+    .clear { clear: both; }
+    .stage { background: #fffbeb; border: 4px dashed #fcd34d; border-radius: 20px; padding: 8px; text-align: center; }
+    .svgpic { width: 100%; max-width: 420px; height: auto; }
+    .part { cursor: pointer; stroke: #1e293b; stroke-width: 4; stroke-linejoin: round; }
+    .sw { width: 46px; height: 46px; margin: 3px; border-radius: 14px; border: 4px solid #fff; }
+    .sw.on { border-color: #0f172a; }
+    .play {
+      position: relative; border-radius: 24px; overflow: hidden; border: 6px solid #f59e0b; background: #0f172a;
+    }
+    .play canvas { display: block; width: 100%; height: 420px; background: #0b1224; }
+    .hud {
+      color: #fff; font-weight: 900;
+      padding: 8px 12px; background: rgba(0,0,0,.45); display: -webkit-box; display: -webkit-flex; display: flex;
+      -webkit-box-pack: justify; -webkit-justify-content: space-between; justify-content: space-between;
+    }
+    .pad {
+      padding: 8px;
+      display: -webkit-box; display: -webkit-flex; display: flex; -webkit-justify-content: space-around; justify-content: space-around;
+      background: rgba(0,0,0,.35);
+    }
+    .pad button { min-width: 22%; min-height: 54px; border-radius: 16px; color: #fff; font-size: 18px; font-weight: 900; background: #f59e0b; }
+    .choice { width: 50%; padding: 6px; }
+    .choice button { width: 100%; min-height: 110px; border-radius: 20px; background: #f0fdfa; border-bottom: 6px solid #5eead4; font-size: 18px; font-weight: 800; }
+    .puzzle-board, .puzzle-pieces { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; }
+    .slot, .piece {
+      width: 46%; max-width: 160px; height: 120px; margin: 6px; border-radius: 16px; border: 4px dashed #94a3b8; background: #f8fafc;
+      overflow: hidden; position: relative;
+    }
+    .piece { border-style: solid; border-color: #334155; }
+    .piece.on { box-shadow: 0 0 0 4px #f59e0b; }
+    .caption {
+      margin-top: 8px; padding: 8px; border-radius: 16px; background: #fff7ed; border: 3px solid #fdba74;
+      text-align: center; font-size: 17px; font-weight: 800; color: #9a3412; min-height: 22px;
+    }
+    .hidden { display: none !important; }
+    .feedback { text-align: center; font-size: 20px; font-weight: 900; color: #0f766e; min-height: 28px; }
+    .mem { width: 25%; padding: 5px; }
+    .mem button { width: 100%; min-height: 72px; border-radius: 16px; background: #6366f1; color: #fff; font-size: 28px; font-weight: 900; }
+    .mem button.open { background: #fff; color: #0f172a; border: 3px solid #6366f1; }
+    .fit-panel { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column; height: calc(100vh - 168px); }
+    .fit-panel .stage { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; min-height: 160px; display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: center; -webkit-align-items: center; align-items: center; -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; }
+    #colorPicture { width: 100%; height: 100%; display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: center; -webkit-align-items: center; align-items: center; -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; }
+    .fit-panel .svgpic { width: 92%; height: 92%; max-width: 100%; max-height: 100%; }
+    .draw-wrap { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; min-height: 180px; background: #fff; border: 4px dashed #fcd34d; border-radius: 18px; overflow: hidden; }
+    .draw-wrap canvas { display: block; width: 100%; height: 100%; background: #fff; }
+    .block-grid { background: #e0f2fe; border-radius: 16px; padding: 6px; }
+    .bcell { width: 12.5%; float: left; padding: 3px; }
+    .bcell button { width: 100%; height: 34px; border-radius: 8px; background: #f8fafc; border: 2px solid #cbd5e1; }
+    .maze-pad { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; }
+    .maze-pad button { width: 72px; min-height: 52px; margin: 4px; border-radius: 14px; background: #f59e0b; color: #fff; font-size: 18px; font-weight: 900; }
+    @media (min-width: 720px) {
+      .cell { width: 33.33%; }
+      .choice { width: 25%; }
+      .k { width: 11.11%; }
+      .mem { width: 16.66%; }
+    }
+    @media (max-height: 700px) {
+      .play canvas { height: 300px; }
+      .game-btn { min-height: 96px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <div class="brand" id="brandTitle">Ovis Varázsló Világ</div>
+      <div>
+        <button class="btn-sound" id="btnSound" type="button">Hang Be</button>
+        <button class="btn-menu hidden" id="btnMenu" type="button">Menü</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <section id="screenMenu">
+        <div class="hero">
+          <h1>Szia! Válassz játékot!</h1>
+          <p>Betűk, puzzle, rajz, kifestő, kockák, labirintus és még sok játék.</p>
+          <p class="parent-link"><a href="index.html">Szülőknek: leírás és APK letöltés</a></p>
+        </div>
+        <div class="grid">
+          <div class="cell"><button class="game-btn c1" type="button" data-game="letters"><span class="ico">Á</span><span class="ttl">Betűtanító</span><span class="sub">Magyar ABC és számok</span></button></div>
+          <div class="cell"><button class="game-btn c2" type="button" data-game="puzzle"><span class="ico">▣</span><span class="ttl">Puzzle</span><span class="sub">Rakd ki a képet!</span></button></div>
+          <div class="cell"><button class="game-btn c5" type="button" data-game="coloring"><span class="ico">●</span><span class="ttl">Kifestő</span><span class="sub">Színezd ki a rajzokat!</span></button></div>
+          <div class="cell"><button class="game-btn c10" type="button" data-game="draw"><span class="ico">✎</span><span class="ttl">Rajzoló</span><span class="sub">Rajzolj színekkel!</span></button></div>
+          <div class="cell"><button class="game-btn c7" type="button" data-game="blocks"><span class="ico">▦</span><span class="ttl">Építőkocka</span><span class="sub">Építs színes várat!</span></button></div>
+          <div class="cell"><button class="game-btn c8" type="button" data-game="tetris"><span class="ico">▼</span><span class="ttl">Kockaeső</span><span class="sub">Rakd sorba a kockákat!</span></button></div>
+          <div class="cell"><button class="game-btn c9" type="button" data-game="maze"><span class="ico">➜</span><span class="ttl">Labirintus</span><span class="sub">Találd meg a kijáratot!</span></button></div>
+          <div class="cell"><button class="game-btn c3" type="button" data-game="invaders"><span class="ico">▲</span><span class="ttl">Űrcsata</span><span class="sub">Védd meg az eget!</span></button></div>
+          <div class="cell"><button class="game-btn c4" type="button" data-game="race"><span class="ico">▶</span><span class="ttl">Autóverseny</span><span class="sub">Előzz és gyűjts csillagot!</span></button></div>
+          <div class="cell"><button class="game-btn c6" type="button" data-game="skills"><span class="ico">★</span><span class="ttl">Készségfejlesztő</span><span class="sub">Memória, formák, számolás</span></button></div>
+        </div>
+      </section>
+
+      <section id="screenLetters" class="hidden">
+        <div class="panel">
+          <h2>Betűtanító</h2>
+          <div class="row">
+            <button class="chip on" id="tabLetters" type="button">ABC</button>
+            <button class="chip" id="tabNumbers" type="button">Számok</button>
+            <button class="chip" id="tabQuiz" type="button">Hallgasd és válaszd!</button>
+          </div>
+          <div id="letterLearn">
+            <div class="big-card" id="abcHero"><span class="ch" id="abcChar">A</span><div class="pic" id="abcPic"></div><span class="wd" id="abcWord">Alma</span></div>
+            <div class="row">
+              <button class="chip" id="abcPrev" type="button">Előző</button>
+              <button class="chip" id="abcSpeak" type="button">Mondd!</button>
+              <button class="chip" id="abcNext" type="button">Következő</button>
+            </div>
+            <div class="keys" id="abcGrid"></div>
+            <div class="clear"></div>
+          </div>
+          <div id="letterQuiz" class="hidden">
+            <p class="feedback" id="quizAsk">Melyik betűt hallod?</p>
+            <div class="grid" id="quizChoices"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screenPuzzle" class="hidden">
+        <div class="panel">
+          <h2>Puzzle</h2>
+          <p class="feedback" id="puzzleHint">Koppints egy darabra, majd a helyére!</p>
+          <div class="puzzle-board" id="puzzleSlots"></div>
+          <div class="puzzle-pieces" id="puzzlePieces"></div>
+          <div class="row"><button class="chip" id="puzzleNew" type="button">Új kép</button></div>
+        </div>
+      </section>
+
+      <section id="screenInvaders" class="hidden">
+        <div class="play" id="invPlay">
+          <div class="hud"><span id="invScore">Pont: 0</span><span id="invLives">Szív: 3</span></div>
+          <canvas id="invCanvas" width="480" height="420"></canvas>
+          <div class="pad">
+            <button id="invLeft" type="button">Balra</button>
+            <button id="invFire" type="button">Lövés</button>
+            <button id="invRight" type="button">Jobbra</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screenRace" class="hidden">
+        <div class="play" id="racePlay">
+          <div class="hud"><span id="raceScore">Pont: 0</span><span>Kerüld az autókat!</span></div>
+          <canvas id="raceCanvas" width="480" height="420"></canvas>
+          <div class="pad">
+            <button id="raceLeft" type="button">Balra</button>
+            <button id="raceRight" type="button">Jobbra</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screenColoring" class="hidden">
+        <div class="panel fit-panel">
+          <h2>Kifestő</h2>
+          <div class="row">
+            <button class="chip on" type="button" data-pic="cat">Cica</button>
+            <button class="chip" type="button" data-pic="car">Autó</button>
+            <button class="chip" type="button" data-pic="house">Ház</button>
+            <button class="chip" type="button" data-pic="flower">Virág</button>
+          </div>
+          <div class="stage"><div id="colorPicture"></div></div>
+          <div class="row" id="palette"></div>
+          <div class="row"><button class="chip" id="btnResetColor" type="button">Újra színezem</button></div>
+        </div>
+      </section>
+
+      <section id="screenDraw" class="hidden">
+        <div class="panel fit-panel">
+          <h2>Rajzoló</h2>
+          <div class="draw-wrap"><canvas id="drawCanvas" width="640" height="480"></canvas></div>
+          <div class="row" id="drawPalette"></div>
+          <div class="row">
+            <button class="chip" type="button" data-brush="8">Vékony</button>
+            <button class="chip on" type="button" data-brush="16" id="brushMid">Közepes</button>
+            <button class="chip" type="button" data-brush="28">Vastag</button>
+            <button class="chip" type="button" id="btnEraser">Radír</button>
+            <button class="chip" type="button" id="btnClearDraw">Új lap</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screenBlocks" class="hidden">
+        <div class="panel">
+          <h2>Építőkocka</h2>
+          <p class="feedback">Koppints, és építs színes kockákból!</p>
+          <div class="block-grid" id="blockGrid"></div>
+          <div class="clear"></div>
+          <div class="row" id="blockPalette"></div>
+          <div class="row"><button class="chip" id="btnClearBlocks" type="button">Új építés</button></div>
+        </div>
+      </section>
+
+      <section id="screenTetris" class="hidden">
+        <div class="play">
+          <div class="hud"><span id="tetScore">Sor: 0</span><span>Kockaeső</span></div>
+          <canvas id="tetCanvas" width="320" height="420"></canvas>
+          <div class="pad">
+            <button id="tetLeft" type="button">Balra</button>
+            <button id="tetRot" type="button">Forgat</button>
+            <button id="tetRight" type="button">Jobbra</button>
+            <button id="tetDown" type="button">Le</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screenMaze" class="hidden">
+        <div class="panel">
+          <h2>Labirintus</h2>
+          <p class="feedback" id="mazeHint">Vidd a cicát a csillaghoz!</p>
+          <canvas id="mazeCanvas" width="360" height="360" style="display:block;width:100%;max-width:360px;margin:0 auto;background:#fff7ed;border-radius:16px;"></canvas>
+          <div class="maze-pad">
+            <button id="mazeUp" type="button">Fel</button>
+            <button id="mazeLeft" type="button">Bal</button>
+            <button id="mazeRight" type="button">Jobb</button>
+            <button id="mazeDown" type="button">Le</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screenSkills" class="hidden">
+        <div class="panel">
+          <h2>Készségfejlesztő</h2>
+          <div class="row">
+            <button class="chip on" type="button" data-skill="memory">Memória</button>
+            <button class="chip" type="button" data-skill="shape">Formák</button>
+            <button class="chip" type="button" data-skill="count">Számolás</button>
+          </div>
+          <div id="skillMemory">
+            <p class="feedback" id="memHint">Találd meg a párokat!</p>
+            <div class="grid" id="memGrid"></div>
+          </div>
+          <div id="skillShape" class="hidden">
+            <p class="feedback" id="shapeAsk">Keresd meg a formát!</p>
+            <div class="grid" id="shapeChoices"></div>
+          </div>
+          <div id="skillCount" class="hidden">
+            <p class="feedback" id="countAsk">Hány pötty van?</p>
+            <div class="stage" id="countStage" style="font-size:42px; min-height:90px;"></div>
+            <div class="grid" id="countChoices"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="caption" id="speechCaption"></div>
+    </div>
+  </div>
+
+  <script src="voice/map.js"></script>
+  <script>
+    (function () {
+      var soundOn = true;
+      var currentScreen = "menu";
+      var abcMode = "letters";
+      var abcIndex = 0;
+      var quizTarget = null;
+      var currentColor = "#ef4444";
+      var currentPic = "cat";
+      var colorState = {};
+      var puzzlePic = 0;
+      var puzzleSel = -1;
+      var puzzlePlace = [];
+      var skillMode = "memory";
+      var memCards = [];
+      var memOpen = [];
+      var memLock = false;
+      var invLoop = null;
+      var raceLoop = null;
+      var tetLoop = null;
+      var voicePlayer = null;
+      var audioUnlocked = false;
+      var drawSize = 16;
+      var drawErase = false;
+      var drawing = false;
+      var lastDraw = null;
+      var blockCells = [];
+      var tet = null;
+      var maze = null;
+
+      var LETTERS = [
+        { char: "A", say: "a", name: "Alma" }, { char: "Á", say: "á", name: "Ágy" },
+        { char: "B", say: "bé", name: "Boci" }, { char: "C", say: "cé", name: "Cica" },
+        { char: "Cs", say: "csé", name: "Csibe" }, { char: "D", say: "dé", name: "Dinó" },
+        { char: "Dz", say: "dzé", name: "Dzsungel" }, { char: "Dzs", say: "dzsé", name: "Dzsem" },
+        { char: "E", say: "e", name: "Eper" }, { char: "É", say: "é", name: "Egér" },
+        { char: "F", say: "ef", name: "Fa" }, { char: "G", say: "gé", name: "Gomba" },
+        { char: "Gy", say: "gyé", name: "Gyümölcs" }, { char: "H", say: "há", name: "Ház" },
+        { char: "I", say: "i", name: "Iglu" }, { char: "Í", say: "í", name: "Íj" },
+        { char: "J", say: "jé", name: "Játék" }, { char: "K", say: "ká", name: "Kutya" },
+        { char: "L", say: "el", name: "Labda" }, { char: "Ly", say: "elly", name: "Lyukas" },
+        { char: "M", say: "em", name: "Macska" }, { char: "N", say: "en", name: "Nap" },
+        { char: "Ny", say: "eny", name: "Nyuszi" }, { char: "O", say: "o", name: "Oroszlán" },
+        { char: "Ó", say: "ó", name: "Óra" }, { char: "Ö", say: "ö", name: "Ökör" },
+        { char: "Ő", say: "ő", name: "Őz" }, { char: "P", say: "pé", name: "Pillangó" },
+        { char: "Q", say: "kú", name: "Kú" }, { char: "R", say: "er", name: "Rák" },
+        { char: "S", say: "es", name: "Sátor" }, { char: "Sz", say: "esz", name: "Szék" },
+        { char: "T", say: "té", name: "Teknős" }, { char: "Ty", say: "tyé", name: "Tyúk" },
+        { char: "U", say: "u", name: "Ujj" }, { char: "Ú", say: "ú", name: "Út" },
+        { char: "Ü", say: "ü", name: "Üveg" }, { char: "Ű", say: "ű", name: "Űrhajó" },
+        { char: "V", say: "vé", name: "Vonat" }, { char: "W", say: "dupla vé", name: "Dupla vé" },
+        { char: "X", say: "iksz", name: "Iksz" }, { char: "Y", say: "ipszilon", name: "Ipszilon" },
+        { char: "Z", say: "zé", name: "Zebra" }, { char: "Zs", say: "zsé", name: "Zsiráf" }
+      ];
+      var NUMBERS = [
+        { char: "0", say: "nulla", name: "Nulla" }, { char: "1", say: "egy", name: "Egy" },
+        { char: "2", say: "kettő", name: "Kettő" }, { char: "3", say: "három", name: "Három" },
+        { char: "4", say: "négy", name: "Négy" }, { char: "5", say: "öt", name: "Öt" },
+        { char: "6", say: "hat", name: "Hat" }, { char: "7", say: "hét", name: "Hét" },
+        { char: "8", say: "nyolc", name: "Nyolc" }, { char: "9", say: "kilenc", name: "Kilenc" }
+      ];
+      var COLORS = [
+        { name: "Piros", code: "#ef4444" }, { name: "Sárga", code: "#eab308" },
+        { name: "Zöld", code: "#22c55e" }, { name: "Kék", code: "#3b82f6" },
+        { name: "Rózsaszín", code: "#ec4899" }, { name: "Lila", code: "#a855f7" },
+        { name: "Narancs", code: "#f97316" }, { name: "Barna", code: "#854d0e" }
+      ];
+      var SHAPES = ["Kör", "Négyzet", "Háromszög", "Csillag"];
+      var MEM_ICONS = ["Cica", "Kutya", "Alma", "Labda", "Nap", "Ház"];
+      var TET_COLORS = ["#ef4444", "#eab308", "#22c55e", "#3b82f6", "#a855f7", "#f97316", "#ec4899"];
+      var TET_SHAPES = [
+        [[1, 1, 1, 1]],
+        [[1, 1], [1, 1]],
+        [[0, 1, 0], [1, 1, 1]],
+        [[1, 0, 0], [1, 1, 1]],
+        [[0, 0, 1], [1, 1, 1]],
+        [[1, 1, 0], [0, 1, 1]],
+        [[0, 1, 1], [1, 1, 0]]
+      ];
+      var MAZES = [
+        ["#########", "#S  #   #", "# # # # #", "# #   # #", "# ### # #", "#     # #", "##### # #", "#G    # #", "#########"],
+        ["#########", "#S#     #", "# # ### #", "#   # G #", "### # # #", "#   # # #", "# ### # #", "#     # #", "#########"],
+        ["#########", "#S #   G#", "#  # ## #", "## #    #", "#  #### #", "# ##    #", "#    ## #", "####    #", "#########"]
+      ];
+
+      function byId(id) { return document.getElementById(id); }
+      function show(el, on) {
+        if (!el) return;
+        if (on) el.className = el.className.replace(/\bhidden\b/g, "").replace(/\s+/g, " ");
+        else if ((" " + el.className + " ").indexOf(" hidden ") === -1) el.className += " hidden";
+      }
+      function caption(text) { byId("speechCaption").innerHTML = text || ""; }
+
+      function speakFallback(text) {
+        if (window.OvisTts && window.OvisTts.speak) {
+          try { window.OvisTts.speak(String(text)); return; } catch (e) {}
+        }
+        if (window.speechSynthesis) {
+          try {
+            window.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(text);
+            u.lang = "hu-HU";
+            u.rate = 0.9;
+            window.speechSynthesis.speak(u);
+          } catch (e2) {}
+        }
+      }
+
+      function stopVoice() {
+        if (window.OvisAudio && window.OvisAudio.stop) {
+          try { window.OvisAudio.stop(); } catch (e) {}
+        }
+        if (window.OvisTts && window.OvisTts.stop) {
+          try { window.OvisTts.stop(); } catch (e2) {}
+        }
+        if (voicePlayer) {
+          try { voicePlayer.pause(); } catch (e3) {}
+        }
+      }
+
+      function playVoiceFile(file, text) {
+        if (window.OvisAudio && window.OvisAudio.play) {
+          try {
+            window.OvisAudio.play(String(file), String(text));
+            return true;
+          } catch (e) {}
+        }
+        try {
+          if (!voicePlayer) voicePlayer = new Audio();
+          voicePlayer.onerror = function () { speakFallback(text); };
+          voicePlayer.pause();
+          voicePlayer.src = "voice/" + file;
+          var p = voicePlayer.play();
+          if (p && p.catch) {
+            p.catch(function () { speakFallback(text); });
+          }
+          return true;
+        } catch (e2) { return false; }
+      }
+
+      function speak(text) {
+        caption(text);
+        if (!soundOn) return;
+        audioUnlocked = true;
+        stopVoice();
+        if (window.OVIS_VOICE && window.OVIS_VOICE[text]) {
+          if (playVoiceFile(window.OVIS_VOICE[text], text)) return;
+        }
+        speakFallback(text);
+      }
+
+      function beep(freq) {
+        if (!soundOn) return;
+        try {
+          var Ctor = window.AudioContext || window.webkitAudioContext;
+          if (!Ctor) return;
+          var ctx = new Ctor();
+          var o = ctx.createOscillator();
+          var g = ctx.createGain();
+          o.frequency.value = freq || 520;
+          g.gain.value = 0.08;
+          o.connect(g); g.connect(ctx.destination);
+          o.start();
+          o.stop(ctx.currentTime + 0.09);
+        } catch (e) {}
+      }
+
+      function stopLoops() {
+        if (invLoop) { clearInterval(invLoop); invLoop = null; }
+        if (raceLoop) { clearInterval(raceLoop); raceLoop = null; }
+        if (tetLoop) { clearInterval(tetLoop); tetLoop = null; }
+      }
+
+      function setScreen(name) {
+        currentScreen = name;
+        stopLoops();
+        show(byId("screenMenu"), name === "menu");
+        show(byId("screenLetters"), name === "letters");
+        show(byId("screenPuzzle"), name === "puzzle");
+        show(byId("screenInvaders"), name === "invaders");
+        show(byId("screenRace"), name === "race");
+        show(byId("screenColoring"), name === "coloring");
+        show(byId("screenDraw"), name === "draw");
+        show(byId("screenBlocks"), name === "blocks");
+        show(byId("screenTetris"), name === "tetris");
+        show(byId("screenMaze"), name === "maze");
+        show(byId("screenSkills"), name === "skills");
+        show(byId("btnMenu"), name !== "menu");
+        if (name === "letters") { abcMode = "letters"; abcIndex = 0; renderLetters(); speak(letterPhrase(letterList()[abcIndex])); }
+        if (name === "puzzle") { newPuzzle(); speak("Rakd ki a képet!"); }
+        if (name === "invaders") { startInvaders(); speak("Űrcsata! Lődd le a mosolygós űrlényeket!"); }
+        if (name === "race") { startRace(); speak("Autóverseny! Gyűjts csillagot!"); }
+        if (name === "coloring") { renderColoring(); speak("Színezd ki a rajzot!"); }
+        if (name === "draw") { startDraw(); speak("Rajzolj valamit!"); }
+        if (name === "blocks") { startBlocks(); speak("Építs színes kockákból!"); }
+        if (name === "tetris") { startTetris(); speak("Kockaeső! Rakd sorba a kockákat!"); }
+        if (name === "maze") { startMaze(0); speak("Találd meg a kijáratot!"); }
+        if (name === "skills") { setSkill("memory"); speak("Készségfejlesztő játékok!"); }
+      }
+
+      function letterList() { return abcMode === "numbers" ? NUMBERS : LETTERS; }
+      function letterPhrase(item) {
+        if (abcMode === "numbers") return item.say;
+        if (item.char === "Q" || item.char === "W" || item.char === "X" || item.char === "Y") return item.say;
+        return item.say + ", mint " + item.name;
+      }
+
+      function svgWrap(inner) {
+        return '<svg viewBox="0 0 128 128">' + inner + "</svg>";
+      }
+      function letterPic(item) {
+        var n, i, dots = "";
+        if (abcMode === "numbers") {
+          n = parseInt(item.char, 10);
+          if (n === 0) return svgWrap('<circle cx="64" cy="64" r="34" fill="none" stroke="#64748b" stroke-width="8"></circle>');
+          for (i = 0; i < n; i++) {
+            dots += '<circle cx="' + (28 + (i % 3) * 36) + '" cy="' + (36 + Math.floor(i / 3) * 32) + '" r="12" fill="#ef4444"></circle>';
+          }
+          return svgWrap(dots);
+        }
+        if (item.char === "A") return svgWrap('<circle cx="64" cy="72" r="34" fill="#ef4444"></circle><rect x="60" y="28" width="8" height="18" rx="3" fill="#854d0e"></rect><ellipse cx="80" cy="36" rx="14" ry="8" fill="#22c55e"></ellipse>');
+        if (item.char === "Á") return svgWrap('<rect x="18" y="58" width="92" height="28" rx="8" fill="#f59e0b"></rect><rect x="18" y="42" width="28" height="24" rx="8" fill="#fdba74"></rect><rect x="22" y="86" width="10" height="18" fill="#854d0e"></rect><rect x="96" y="86" width="10" height="18" fill="#854d0e"></rect>');
+        if (item.char === "B") return svgWrap('<ellipse cx="64" cy="74" rx="36" ry="28" fill="#f8fafc" stroke="#334155" stroke-width="4"></ellipse><circle cx="50" cy="68" r="5" fill="#1e293b"></circle><circle cx="78" cy="68" r="5" fill="#1e293b"></circle><ellipse cx="64" cy="84" rx="10" ry="7" fill="#fda4af"></ellipse><polygon points="30,50 42,28 50,52" fill="#f8fafc" stroke="#334155" stroke-width="3"></polygon><polygon points="98,50 86,28 78,52" fill="#f8fafc" stroke="#334155" stroke-width="3"></polygon>');
+        if (item.char === "C" || item.char === "M") return svgWrap('<circle cx="64" cy="70" r="32" fill="#fb923c"></circle><polygon points="36,50 46,22 58,50" fill="#fb923c"></polygon><polygon points="70,50 82,22 92,50" fill="#fb923c"></polygon><circle cx="52" cy="66" r="4" fill="#1e293b"></circle><circle cx="76" cy="66" r="4" fill="#1e293b"></circle><polygon points="64,74 58,82 70,82" fill="#fb7185"></polygon>');
+        if (item.char === "Cs") return svgWrap('<circle cx="64" cy="70" r="30" fill="#facc15"></circle><circle cx="54" cy="64" r="4" fill="#1e293b"></circle><circle cx="74" cy="64" r="4" fill="#1e293b"></circle><polygon points="64,72 78,78 64,84" fill="#f97316"></polygon><ellipse cx="64" cy="104" rx="16" ry="8" fill="#fde68a"></ellipse>');
+        if (item.char === "D") return svgWrap('<ellipse cx="70" cy="78" rx="34" ry="22" fill="#22c55e"></ellipse><circle cx="40" cy="58" r="16" fill="#22c55e"></circle><circle cx="36" cy="54" r="3" fill="#1e293b"></circle><polygon points="24,58 14,62 24,66" fill="#16a34a"></polygon><rect x="58" y="96" width="8" height="16" fill="#15803d"></rect><rect x="82" y="96" width="8" height="16" fill="#15803d"></rect>');
+        if (item.char === "Dz") return svgWrap('<rect x="20" y="70" width="16" height="36" fill="#854d0e"></rect><circle cx="28" cy="58" r="20" fill="#16a34a"></circle><rect x="58" y="62" width="16" height="44" fill="#854d0e"></rect><circle cx="66" cy="48" r="24" fill="#22c55e"></circle><rect x="94" y="74" width="14" height="32" fill="#854d0e"></rect><circle cx="101" cy="62" r="18" fill="#4ade80"></circle>');
+        if (item.char === "Dzs") return svgWrap('<rect x="38" y="40" width="52" height="62" rx="10" fill="#e11d48"></rect><rect x="34" y="32" width="60" height="16" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="3"></rect><circle cx="64" cy="72" r="12" fill="#fb7185"></circle>');
+        if (item.char === "E") return svgWrap('<path d="M64 108 C28 86 24 52 48 40 C56 36 64 44 64 44 C64 44 72 36 80 40 C104 52 100 86 64 108 Z" fill="#ef4444"></path><circle cx="52" cy="62" r="3" fill="#fde68a"></circle><circle cx="70" cy="58" r="3" fill="#fde68a"></circle><circle cx="60" cy="78" r="3" fill="#fde68a"></circle><circle cx="76" cy="76" r="3" fill="#fde68a"></circle><ellipse cx="64" cy="36" rx="16" ry="8" fill="#22c55e"></ellipse>');
+        if (item.char === "É") return svgWrap('<ellipse cx="64" cy="74" rx="30" ry="24" fill="#94a3b8"></ellipse><circle cx="40" cy="58" r="14" fill="#94a3b8"></circle><circle cx="88" cy="58" r="14" fill="#94a3b8"></circle><circle cx="52" cy="70" r="4" fill="#1e293b"></circle><circle cx="72" cy="70" r="4" fill="#1e293b"></circle><ellipse cx="62" cy="82" rx="6" ry="4" fill="#fda4af"></ellipse><path d="M92 86 Q118 78 112 104" fill="none" stroke="#64748b" stroke-width="4"></path>');
+        if (item.char === "F") return svgWrap('<rect x="58" y="70" width="12" height="36" fill="#854d0e"></rect><circle cx="64" cy="52" r="30" fill="#22c55e"></circle><circle cx="46" cy="60" r="16" fill="#16a34a"></circle><circle cx="82" cy="60" r="16" fill="#4ade80"></circle>');
+        if (item.char === "G") return svgWrap('<rect x="56" y="70" width="16" height="34" rx="6" fill="#fde68a"></rect><ellipse cx="64" cy="58" rx="36" ry="24" fill="#ef4444"></ellipse><circle cx="48" cy="54" r="6" fill="#fff"></circle><circle cx="70" cy="48" r="5" fill="#fff"></circle><circle cx="80" cy="62" r="4" fill="#fff"></circle>');
+        if (item.char === "Gy") return svgWrap('<circle cx="46" cy="70" r="22" fill="#ef4444"></circle><ellipse cx="86" cy="74" rx="16" ry="26" fill="#facc15"></ellipse><circle cx="64" cy="92" r="16" fill="#a855f7"></circle>');
+        if (item.char === "H") return svgWrap('<polygon points="20,62 64,24 108,62" fill="#f97316"></polygon><rect x="32" y="62" width="64" height="44" fill="#fdba74"></rect><rect x="56" y="76" width="16" height="30" fill="#854d0e"></rect><rect x="40" y="72" width="12" height="12" fill="#dbeafe"></rect>');
+        if (item.char === "I") return svgWrap('<path d="M20 92 A44 44 0 0 1 108 92 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="4"></path><rect x="54" y="70" width="20" height="22" fill="#7dd3fc"></rect>');
+        if (item.char === "Í") return svgWrap('<path d="M40 24 Q20 64 40 104" fill="none" stroke="#854d0e" stroke-width="8"></path><path d="M40 24 L96 64 L40 104" fill="none" stroke="#a8a29e" stroke-width="3"></path><polygon points="96,64 84,58 84,70" fill="#ef4444"></polygon>');
+        if (item.char === "J") return svgWrap('<rect x="28" y="48" width="32" height="32" rx="6" fill="#ef4444"></rect><rect x="68" y="48" width="32" height="32" rx="6" fill="#3b82f6"></rect><circle cx="64" cy="96" r="16" fill="#facc15"></circle>');
+        if (item.char === "K") return svgWrap('<ellipse cx="64" cy="76" rx="32" ry="26" fill="#d97706"></ellipse><circle cx="64" cy="50" r="22" fill="#d97706"></circle><ellipse cx="42" cy="40" rx="10" ry="16" fill="#b45309"></ellipse><ellipse cx="86" cy="40" rx="10" ry="16" fill="#b45309"></ellipse><circle cx="56" cy="48" r="3" fill="#1e293b"></circle><circle cx="72" cy="48" r="3" fill="#1e293b"></circle><ellipse cx="64" cy="60" rx="8" ry="6" fill="#1e293b"></ellipse>');
+        if (item.char === "L") return svgWrap('<circle cx="64" cy="64" r="36" fill="#f8fafc" stroke="#334155" stroke-width="4"></circle><path d="M64 28 A36 36 0 0 1 64 100" fill="#ef4444"></path><path d="M28 64 A36 36 0 0 1 100 64" fill="none" stroke="#334155" stroke-width="3"></path>');
+        if (item.char === "Ly") return svgWrap('<path d="M40 24 H88 V70 Q88 104 64 108 Q40 104 40 70 Z" fill="#f8fafc" stroke="#334155" stroke-width="4"></path><circle cx="64" cy="78" r="12" fill="#7dd3fc"></circle>');
+        if (item.char === "N") return svgWrap('<circle cx="64" cy="64" r="24" fill="#facc15"></circle><g stroke="#f59e0b" stroke-width="6"><line x1="64" y1="16" x2="64" y2="30"></line><line x1="64" y1="98" x2="64" y2="112"></line><line x1="16" y1="64" x2="30" y2="64"></line><line x1="98" y1="64" x2="112" y2="64"></line><line x1="30" y1="30" x2="40" y2="40"></line><line x1="88" y1="88" x2="98" y2="98"></line><line x1="98" y1="30" x2="88" y2="40"></line><line x1="40" y1="88" x2="30" y2="98"></line></g>');
+        if (item.char === "Ny") return svgWrap('<ellipse cx="64" cy="80" rx="28" ry="24" fill="#f8fafc" stroke="#334155" stroke-width="3"></ellipse><ellipse cx="48" cy="40" rx="10" ry="26" fill="#f8fafc" stroke="#334155" stroke-width="3"></ellipse><ellipse cx="80" cy="40" rx="10" ry="26" fill="#f8fafc" stroke="#334155" stroke-width="3"></ellipse><circle cx="54" cy="76" r="4" fill="#1e293b"></circle><circle cx="74" cy="76" r="4" fill="#1e293b"></circle><ellipse cx="64" cy="88" rx="6" ry="4" fill="#fda4af"></ellipse>');
+        if (item.char === "O") return svgWrap('<circle cx="64" cy="70" r="30" fill="#f59e0b"></circle><circle cx="64" cy="70" r="20" fill="#fde68a"></circle><circle cx="54" cy="66" r="3" fill="#1e293b"></circle><circle cx="74" cy="66" r="3" fill="#1e293b"></circle><path d="M34 50 Q24 30 44 36" fill="#f59e0b"></path><path d="M94 50 Q104 30 84 36" fill="#f59e0b"></path>');
+        if (item.char === "Ó") return svgWrap('<circle cx="64" cy="64" r="36" fill="#f8fafc" stroke="#334155" stroke-width="6"></circle><line x1="64" y1="64" x2="64" y2="40" stroke="#0f172a" stroke-width="4"></line><line x1="64" y1="64" x2="84" y2="64" stroke="#0f172a" stroke-width="4"></line><circle cx="64" cy="64" r="4" fill="#ef4444"></circle>');
+        if (item.char === "Ö") return svgWrap('<ellipse cx="64" cy="78" rx="34" ry="22" fill="#a8a29e"></ellipse><circle cx="40" cy="58" r="16" fill="#a8a29e"></circle><polygon points="28,46 22,28 38,42" fill="#78716c"></polygon><polygon points="50,44 58,26 60,46" fill="#78716c"></polygon><circle cx="36" cy="56" r="3" fill="#1e293b"></circle>');
+        if (item.char === "Ő") return svgWrap('<ellipse cx="70" cy="80" rx="28" ry="18" fill="#d6b48a"></ellipse><circle cx="42" cy="58" r="14" fill="#d6b48a"></circle><polygon points="34,46 28,24 42,44" fill="#a16207"></polygon><polygon points="48,44 58,22 56,46" fill="#a16207"></polygon><circle cx="38" cy="56" r="3" fill="#1e293b"></circle><rect x="58" y="94" width="6" height="16" fill="#a16207"></rect><rect x="80" y="94" width="6" height="16" fill="#a16207"></rect>');
+        if (item.char === "P") return svgWrap('<ellipse cx="40" cy="64" rx="22" ry="28" fill="#f472b6"></ellipse><ellipse cx="88" cy="64" rx="22" ry="28" fill="#a78bfa"></ellipse><rect x="60" y="40" width="8" height="48" rx="4" fill="#334155"></rect><circle cx="64" cy="36" r="6" fill="#334155"></circle>');
+        if (item.char === "R") return svgWrap('<ellipse cx="64" cy="70" rx="28" ry="20" fill="#ef4444"></ellipse><circle cx="40" cy="58" r="8" fill="#ef4444"></circle><circle cx="88" cy="58" r="8" fill="#ef4444"></circle><circle cx="54" cy="66" r="3" fill="#1e293b"></circle><circle cx="74" cy="66" r="3" fill="#1e293b"></circle><path d="M30 78 Q18 70 22 90" fill="none" stroke="#ef4444" stroke-width="5"></path><path d="M98 78 Q110 70 106 90" fill="none" stroke="#ef4444" stroke-width="5"></path>');
+        if (item.char === "S") return svgWrap('<polygon points="20,96 64,28 108,96" fill="#38bdf8"></polygon><polygon points="64,28 64,96 108,96" fill="#0ea5e9"></polygon><rect x="58" y="70" width="12" height="26" fill="#fef3c7"></rect>');
+        if (item.char === "Sz") return svgWrap('<rect x="34" y="28" width="60" height="16" rx="4" fill="#b45309"></rect><rect x="40" y="44" width="12" height="36" fill="#b45309"></rect><rect x="76" y="44" width="12" height="36" fill="#b45309"></rect><rect x="30" y="78" width="68" height="14" rx="4" fill="#d97706"></rect><rect x="36" y="92" width="10" height="16" fill="#92400e"></rect><rect x="82" y="92" width="10" height="16" fill="#92400e"></rect>');
+        if (item.char === "T") return svgWrap('<ellipse cx="64" cy="72" rx="36" ry="26" fill="#22c55e"></ellipse><circle cx="96" cy="72" r="12" fill="#16a34a"></circle><circle cx="100" cy="70" r="2" fill="#1e293b"></circle><rect x="40" y="92" width="10" height="14" fill="#15803d"></rect><rect x="74" y="92" width="10" height="14" fill="#15803d"></rect>');
+        if (item.char === "Ty") return svgWrap('<ellipse cx="60" cy="74" rx="30" ry="24" fill="#f8fafc" stroke="#334155" stroke-width="3"></ellipse><circle cx="86" cy="58" r="14" fill="#f8fafc" stroke="#334155" stroke-width="3"></circle><polygon points="98,58 112,62 98,68" fill="#f97316"></polygon><circle cx="90" cy="54" r="3" fill="#1e293b"></circle><polygon points="78,40 86,28 90,42" fill="#ef4444"></polygon>');
+        if (item.char === "U") return svgWrap('<rect x="52" y="48" width="24" height="56" rx="12" fill="#fdba74"></rect><ellipse cx="64" cy="40" rx="16" ry="18" fill="#fdba74"></ellipse>');
+        if (item.char === "Ú") return svgWrap('<rect x="20" y="28" width="88" height="72" rx="8" fill="#64748b"></rect><rect x="60" y="36" width="8" height="16" fill="#facc15"></rect><rect x="60" y="60" width="8" height="16" fill="#facc15"></rect><rect x="60" y="84" width="8" height="10" fill="#facc15"></rect>');
+        if (item.char === "Ü") return svgWrap('<rect x="50" y="24" width="28" height="16" rx="4" fill="#94a3b8"></rect><path d="M46 40 H82 L90 104 H38 Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="3"></path>');
+        if (item.char === "Ű") return svgWrap('<polygon points="64,16 84,70 44,70" fill="#e2e8f0"></polygon><rect x="48" y="70" width="32" height="28" fill="#94a3b8"></rect><polygon points="48,78 32,104 48,96" fill="#ef4444"></polygon><polygon points="80,78 96,104 80,96" fill="#ef4444"></polygon><circle cx="64" cy="52" r="8" fill="#38bdf8"></circle>');
+        if (item.char === "V") return svgWrap('<rect x="18" y="50" width="40" height="36" rx="6" fill="#ef4444"></rect><rect x="62" y="42" width="48" height="44" rx="6" fill="#3b82f6"></rect><circle cx="36" cy="92" r="10" fill="#1e293b"></circle><circle cx="78" cy="92" r="10" fill="#1e293b"></circle><circle cx="100" cy="92" r="10" fill="#1e293b"></circle><rect x="70" y="50" width="16" height="14" fill="#dbeafe"></rect>');
+        if (item.char === "Z") return svgWrap('<ellipse cx="64" cy="74" rx="34" ry="22" fill="#f8fafc" stroke="#334155" stroke-width="3"></ellipse><rect x="40" y="58" width="8" height="32" fill="#1e293b"></rect><rect x="56" y="54" width="8" height="40" fill="#1e293b"></rect><rect x="72" y="56" width="8" height="36" fill="#1e293b"></rect><circle cx="96" cy="70" r="10" fill="#f8fafc" stroke="#334155" stroke-width="3"></circle>');
+        if (item.char === "Zs") return svgWrap('<rect x="58" y="48" width="14" height="56" fill="#f59e0b"></rect><circle cx="70" cy="36" r="16" fill="#f59e0b"></circle><circle cx="76" cy="32" r="3" fill="#1e293b"></circle><rect x="40" y="96" width="10" height="14" fill="#d97706"></rect><rect x="70" y="96" width="10" height="14" fill="#d97706"></rect><circle cx="52" cy="70" r="5" fill="#b45309"></circle><circle cx="78" cy="78" r="5" fill="#b45309"></circle>');
+        return svgWrap('<circle cx="64" cy="64" r="36" fill="#fdba74"></circle><text x="64" y="76" text-anchor="middle" font-size="36" font-weight="900" fill="#9a3412">' + item.char + "</text>");
+      }
+
+      function renderLetters() {
+        var list = letterList();
+        var item = list[abcIndex];
+        var html = "";
+        var i;
+        byId("abcChar").innerHTML = item.char;
+        byId("abcPic").innerHTML = letterPic(item);
+        byId("abcWord").innerHTML = item.name;
+        for (i = 0; i < list.length; i++) {
+          html += '<div class="k"><button type="button" data-abc="' + i + '" class="' + (i === abcIndex ? "on" : "") + '">' + list[i].char + "</button></div>";
+        }
+        byId("abcGrid").innerHTML = html;
+        byId("tabLetters").className = "chip" + (abcMode === "letters" ? " on" : "");
+        byId("tabNumbers").className = "chip" + (abcMode === "numbers" ? " on" : "");
+        byId("tabQuiz").className = "chip" + (abcMode === "quiz" ? " on" : "");
+        show(byId("letterLearn"), abcMode !== "quiz");
+        show(byId("letterQuiz"), abcMode === "quiz");
+      }
+
+      function startQuiz() {
+        var pool = LETTERS;
+        var opts = [];
+        var i, n, exists;
+        quizTarget = pool[Math.floor(Math.random() * pool.length)];
+        opts.push(quizTarget);
+        while (opts.length < 4) {
+          n = pool[Math.floor(Math.random() * pool.length)];
+          exists = false;
+          for (i = 0; i < opts.length; i++) if (opts[i].char === n.char) exists = true;
+          if (!exists) opts.push(n);
+        }
+        opts.sort(function () { return Math.random() - 0.5; });
+        var html = "";
+        for (i = 0; i < opts.length; i++) {
+          html += '<div class="choice"><button type="button" data-quiz="' + opts[i].char + '">' + opts[i].char + "</button></div>";
+        }
+        byId("quizChoices").innerHTML = html;
+        speak("Melyik betűt hallod? " + quizTarget.say);
+      }
+
+      function fillOf(part, fb) { return colorState[part] || fb || "#ffffff"; }
+      function svgCat() {
+        return '<svg class="svgpic" viewBox="0 0 320 260">' +
+          '<ellipse class="part" data-part="tail" cx="248" cy="176" rx="36" ry="14" fill="' + fillOf("tail") + '" transform="rotate(-28 248 176)"></ellipse>' +
+          '<ellipse class="part" data-part="body" cx="156" cy="186" rx="74" ry="48" fill="' + fillOf("body") + '"></ellipse>' +
+          '<polygon class="part" data-part="ear1" points="90,86 116,26 140,90" fill="' + fillOf("ear1") + '"></polygon>' +
+          '<polygon class="part" data-part="ear2" points="176,90 200,26 226,86" fill="' + fillOf("ear2") + '"></polygon>' +
+          '<circle class="part" data-part="head" cx="158" cy="112" r="58" fill="' + fillOf("head") + '"></circle>' +
+          '<ellipse cx="138" cy="108" rx="7" ry="10" fill="#1e293b"></ellipse><ellipse cx="178" cy="108" rx="7" ry="10" fill="#1e293b"></ellipse>' +
+          '<polygon points="158,122 150,134 166,134" fill="#fb7185"></polygon></svg>';
+      }
+      function svgCar() {
+        return '<svg class="svgpic" viewBox="0 0 340 230">' +
+          '<rect class="part" data-part="roof" x="108" y="46" width="124" height="54" rx="16" fill="' + fillOf("roof") + '"></rect>' +
+          '<rect class="part" data-part="window" x="122" y="56" width="96" height="34" rx="8" fill="' + fillOf("window", "#dbeafe") + '"></rect>' +
+          '<rect class="part" data-part="body" x="48" y="96" width="244" height="66" rx="18" fill="' + fillOf("body") + '"></rect>' +
+          '<circle class="part" data-part="w1" cx="108" cy="168" r="26" fill="' + fillOf("w1", "#1e293b") + '"></circle>' +
+          '<circle class="part" data-part="w2" cx="232" cy="168" r="26" fill="' + fillOf("w2", "#1e293b") + '"></circle></svg>';
+      }
+      function svgHouse() {
+        return '<svg class="svgpic" viewBox="0 0 320 250">' +
+          '<polygon class="part" data-part="roof" points="40,110 160,28 280,110" fill="' + fillOf("roof") + '"></polygon>' +
+          '<rect class="part" data-part="wall" x="70" y="110" width="180" height="110" fill="' + fillOf("wall") + '"></rect>' +
+          '<rect class="part" data-part="door" x="138" y="150" width="44" height="70" fill="' + fillOf("door") + '"></rect>' +
+          '<rect class="part" data-part="win" x="88" y="132" width="36" height="36" fill="' + fillOf("win", "#dbeafe") + '"></rect></svg>';
+      }
+      function svgFlower() {
+        return '<svg class="svgpic" viewBox="0 0 280 260">' +
+          '<rect class="part" data-part="stem" x="132" y="130" width="16" height="100" fill="' + fillOf("stem", "#22c55e") + '"></rect>' +
+          '<circle class="part" data-part="p1" cx="140" cy="78" r="28" fill="' + fillOf("p1") + '"></circle>' +
+          '<circle class="part" data-part="p2" cx="108" cy="108" r="28" fill="' + fillOf("p2") + '"></circle>' +
+          '<circle class="part" data-part="p3" cx="172" cy="108" r="28" fill="' + fillOf("p3") + '"></circle>' +
+          '<circle class="part" data-part="mid" cx="140" cy="108" r="20" fill="' + fillOf("mid", "#facc15") + '"></circle></svg>';
+      }
+      function renderColoring() {
+        var html = svgCat();
+        if (currentPic === "car") html = svgCar();
+        if (currentPic === "house") html = svgHouse();
+        if (currentPic === "flower") html = svgFlower();
+        byId("colorPicture").innerHTML = html;
+      }
+      function fillPalette(boxId) {
+        var i, btn, box = byId(boxId);
+        if (!box) return;
+        box.innerHTML = "";
+        for (i = 0; i < COLORS.length; i++) {
+          btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sw" + (COLORS[i].code === currentColor && !drawErase ? " on" : "");
+          btn.style.backgroundColor = COLORS[i].code;
+          btn.setAttribute("data-color", COLORS[i].code);
+          btn.setAttribute("data-name", COLORS[i].name);
+          box.appendChild(btn);
+        }
+      }
+      function renderPalette() {
+        fillPalette("palette");
+        fillPalette("drawPalette");
+        fillPalette("blockPalette");
+      }
+
+      function puzzleSvg(kind, x, y) {
+        var ox = -x * 160, oy = -y * 120;
+        if (kind === 0) {
+          return '<svg viewBox="0 0 160 120" width="100%" height="100%"><g transform="translate(' + ox + ',' + oy + ')">' +
+            '<rect width="320" height="240" fill="#fde68a"></rect><circle cx="160" cy="120" r="70" fill="#fb923c"></circle>' +
+            '<circle cx="136" cy="108" r="8" fill="#1e293b"></circle><circle cx="184" cy="108" r="8" fill="#1e293b"></circle></g></svg>';
+        }
+        if (kind === 1) {
+          return '<svg viewBox="0 0 160 120" width="100%" height="100%"><g transform="translate(' + ox + ',' + oy + ')">' +
+            '<rect width="320" height="240" fill="#bbf7d0"></rect><rect x="70" y="90" width="180" height="70" rx="16" fill="#ef4444"></rect>' +
+            '<rect x="110" y="60" width="90" height="40" rx="10" fill="#fecaca"></rect></g></svg>';
+        }
+        return '<svg viewBox="0 0 160 120" width="100%" height="100%"><g transform="translate(' + ox + ',' + oy + ')">' +
+          '<rect width="320" height="240" fill="#bfdbfe"></rect><polygon points="40,120 160,30 280,120" fill="#f97316"></polygon>' +
+          '<rect x="80" y="120" width="160" height="90" fill="#fdba74"></rect></g></svg>';
+      }
+
+      function newPuzzle() {
+        var i, htmlS = "", htmlP = "", order = [0, 1, 2, 3];
+        puzzlePic = Math.floor(Math.random() * 3);
+        puzzleSel = -1;
+        puzzlePlace = [-1, -1, -1, -1];
+        order.sort(function () { return Math.random() - 0.5; });
+        for (i = 0; i < 4; i++) {
+          htmlS += '<div class="slot" data-slot="' + i + '"></div>';
+          htmlP += '<div class="piece" data-piece="' + order[i] + '">' + puzzleSvg(puzzlePic, order[i] % 2, Math.floor(order[i] / 2)) + "</div>";
+        }
+        byId("puzzleSlots").innerHTML = htmlS;
+        byId("puzzlePieces").innerHTML = htmlP;
+        byId("puzzleHint").innerHTML = "Koppints egy darabra, majd a helyére!";
+      }
+
+      function placePiece(slot) {
+        var i, done = true;
+        if (puzzleSel < 0) return;
+        puzzlePlace[slot] = puzzleSel;
+        byId("puzzleSlots").childNodes[slot].innerHTML = puzzleSvg(puzzlePic, puzzleSel % 2, Math.floor(puzzleSel / 2));
+        var pieces = byId("puzzlePieces").childNodes;
+        for (i = 0; i < pieces.length; i++) {
+          if (parseInt(pieces[i].getAttribute("data-piece"), 10) === puzzleSel) pieces[i].style.visibility = "hidden";
+        }
+        puzzleSel = -1;
+        for (i = 0; i < 4; i++) if (puzzlePlace[i] !== i) done = false;
+        if (done) { byId("puzzleHint").innerHTML = "Ügyes vagy! Kész a kép!"; speak("Ügyes vagy! Kész a kép!"); }
+        else beep(640);
+      }
+
+      var inv = null;
+      function startInvaders() {
+        var c = byId("invCanvas");
+        inv = { x: 220, bullets: [], aliens: [], score: 0, lives: 3, dir: 1, cool: 0 };
+        var r, col;
+        for (r = 0; r < 3; r++) for (col = 0; col < 6; col++) inv.aliens.push({ x: 40 + col * 70, y: 50 + r * 46, live: true });
+        byId("invScore").innerHTML = "Pont: 0";
+        byId("invLives").innerHTML = "Szív: 3";
+        invLoop = setInterval(tickInvaders, 40);
+        drawInvaders(c);
+      }
+      function tickInvaders() {
+        var i, a, b, edge = false, c = byId("invCanvas");
+        if (!inv) return;
+        for (i = 0; i < inv.aliens.length; i++) {
+          a = inv.aliens[i];
+          if (!a.live) continue;
+          a.x += inv.dir * 2;
+          if (a.x < 16 || a.x > 430) edge = true;
+        }
+        if (edge) {
+          inv.dir *= -1;
+          for (i = 0; i < inv.aliens.length; i++) if (inv.aliens[i].live) inv.aliens[i].y += 12;
+        }
+        for (i = inv.bullets.length - 1; i >= 0; i--) {
+          b = inv.bullets[i];
+          b.y -= 8;
+          for (a = 0; a < inv.aliens.length; a++) {
+            if (inv.aliens[a].live && Math.abs(inv.aliens[a].x - b.x) < 22 && Math.abs(inv.aliens[a].y - b.y) < 18) {
+              inv.aliens[a].live = false;
+              inv.score += 10;
+              byId("invScore").innerHTML = "Pont: " + inv.score;
+              beep(760);
+              inv.bullets.splice(i, 1);
+              break;
+            }
+          }
+          if (b.y < 0) inv.bullets.splice(i, 1);
+        }
+        for (i = 0; i < inv.aliens.length; i++) {
+            if (inv.aliens[i].live && inv.aliens[i].y > 360) {
+            inv.lives -= 1;
+            byId("invLives").innerHTML = "Szív: " + inv.lives;
+            inv.aliens[i].y = 40;
+            if (inv.lives <= 0) { speak("Vége a játéknak! Próbáld újra!"); startInvaders(); return; }
+          }
+        }
+        if (inv.cool > 0) inv.cool--;
+        drawInvaders(c);
+      }
+      function drawInvaders(c) {
+        var ctx = c.getContext("2d"), i, a;
+        ctx.fillStyle = "#0b1224"; ctx.fillRect(0, 0, 480, 420);
+          ctx.fillStyle = "#38bdf8"; ctx.fillRect(inv.x, 380, 46, 22);
+        ctx.fillStyle = "#fde68a";
+        for (i = 0; i < inv.bullets.length; i++) ctx.fillRect(inv.bullets[i].x, inv.bullets[i].y, 4, 12);
+        for (i = 0; i < inv.aliens.length; i++) {
+          a = inv.aliens[i];
+          if (!a.live) continue;
+          ctx.fillStyle = "#a3e635";
+          ctx.beginPath(); ctx.arc(a.x, a.y, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#1e293b";
+          ctx.fillRect(a.x - 6, a.y - 4, 4, 4); ctx.fillRect(a.x + 3, a.y - 4, 4, 4);
+        }
+      }
+
+      var race = null;
+      function startRace() {
+        race = { x: 210, items: [], score: 0, t: 0 };
+        byId("raceScore").innerHTML = "Pont: 0";
+        raceLoop = setInterval(tickRace, 40);
+      }
+      function tickRace() {
+        var i, it, c = byId("raceCanvas"), ctx = c.getContext("2d");
+        if (!race) return;
+        race.t++;
+        if (race.t % 18 === 0) {
+          race.items.push({ x: 50 + Math.floor(Math.random() * 360), y: -30, star: Math.random() < 0.45 });
+        }
+        ctx.fillStyle = "#334155"; ctx.fillRect(0, 0, 480, 420);
+        ctx.fillStyle = "#facc15"; ctx.fillRect(236, 0, 8, 420);
+        for (i = race.items.length - 1; i >= 0; i--) {
+          it = race.items[i];
+          it.y += 6;
+          if (it.star) { ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(it.x, it.y, 12, 0, Math.PI * 2); ctx.fill(); }
+          else { ctx.fillStyle = "#ef4444"; ctx.fillRect(it.x - 16, it.y - 22, 32, 44); }
+          if (it.y > 360 && it.y < 420 && Math.abs(it.x - (race.x + 23)) < 30) {
+            if (it.star) { race.score += 5; beep(700); }
+            else { race.score = Math.max(0, race.score - 3); beep(180); }
+            byId("raceScore").innerHTML = "Pont: " + race.score;
+            race.items.splice(i, 1);
+          } else if (it.y > 540) race.items.splice(i, 1);
+        }
+        ctx.fillStyle = "#22c55e"; ctx.fillRect(race.x, 380, 46, 28);
+      }
+
+      function canvasPoint(canvas, e) {
+        var r = canvas.getBoundingClientRect();
+        var src = e.touches && e.touches.length ? e.touches[0] : (e.changedTouches && e.changedTouches.length ? e.changedTouches[0] : e);
+        return {
+          x: (src.clientX - r.left) * (canvas.width / r.width),
+          y: (src.clientY - r.top) * (canvas.height / r.height)
+        };
+      }
+      function startDraw() {
+        var c = byId("drawCanvas");
+        var ctx = c.getContext("2d");
+        var box = c.parentNode;
+        c.width = Math.max(320, box.clientWidth || 640);
+        c.height = Math.max(240, box.clientHeight || 360);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        drawErase = false;
+        drawing = false;
+        lastDraw = null;
+        renderPalette();
+      }
+      function drawLine(from, to) {
+        var c = byId("drawCanvas");
+        var ctx = c.getContext("2d");
+        ctx.strokeStyle = drawErase ? "#ffffff" : currentColor;
+        ctx.lineWidth = drawErase ? 28 : drawSize;
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
+      }
+      function onDrawStart(e) {
+        if (e.preventDefault) e.preventDefault();
+        drawing = true;
+        lastDraw = canvasPoint(byId("drawCanvas"), e);
+        drawLine(lastDraw, lastDraw);
+      }
+      function onDrawMove(e) {
+        var p;
+        if (!drawing) return;
+        if (e.preventDefault) e.preventDefault();
+        p = canvasPoint(byId("drawCanvas"), e);
+        drawLine(lastDraw, p);
+        lastDraw = p;
+      }
+      function onDrawEnd() { drawing = false; lastDraw = null; }
+
+      function startBlocks() {
+        var i, html = "";
+        blockCells = [];
+        for (i = 0; i < 64; i++) {
+          blockCells.push("");
+          html += '<div class="bcell"><button type="button" data-block="' + i + '"></button></div>';
+        }
+        byId("blockGrid").innerHTML = html;
+        renderPalette();
+      }
+      function paintBlock(idx) {
+        var btn = document.querySelector('[data-block="' + idx + '"]');
+        if (!btn) return;
+        if (blockCells[idx] === currentColor) {
+          blockCells[idx] = "";
+          btn.style.background = "#f8fafc";
+        } else {
+          blockCells[idx] = currentColor;
+          btn.style.background = currentColor;
+        }
+        beep(540);
+      }
+
+      function cloneShape(shape) {
+        var out = [], r, c;
+        for (r = 0; r < shape.length; r++) {
+          out[r] = [];
+          for (c = 0; c < shape[r].length; c++) out[r][c] = shape[r][c];
+        }
+        return out;
+      }
+      function rotateShape(shape) {
+        var h = shape.length, w = shape[0].length, out = [], r, c;
+        for (c = 0; c < w; c++) {
+          out[c] = [];
+          for (r = h - 1; r >= 0; r--) out[c].push(shape[r][c]);
+        }
+        return out;
+      }
+      function tetHits(nx, ny, shape) {
+        var r, c, x, y;
+        for (r = 0; r < shape.length; r++) {
+          for (c = 0; c < shape[r].length; c++) {
+            if (!shape[r][c]) continue;
+            x = nx + c; y = ny + r;
+            if (x < 0 || x >= 8 || y >= 12) return true;
+            if (y >= 0 && tet.grid[y][x]) return true;
+          }
+        }
+        return false;
+      }
+      function spawnTet() {
+        var n = Math.floor(Math.random() * TET_SHAPES.length);
+        tet.piece = cloneShape(TET_SHAPES[n]);
+        tet.color = TET_COLORS[n];
+        tet.x = 3;
+        tet.y = 0;
+        if (tetHits(tet.x, tet.y, tet.piece)) {
+          speak("Vége a játéknak! Próbáld újra!");
+          startTetris();
+        }
+      }
+      function mergeTet() {
+        var r, c, x, y, full, yy, xx, cleared = 0;
+        for (r = 0; r < tet.piece.length; r++) {
+          for (c = 0; c < tet.piece[r].length; c++) {
+            if (!tet.piece[r][c]) continue;
+            x = tet.x + c; y = tet.y + r;
+            if (y >= 0 && y < 12 && x >= 0 && x < 8) tet.grid[y][x] = tet.color;
+          }
+        }
+        for (y = 11; y >= 0; y--) {
+          full = true;
+          for (x = 0; x < 8; x++) if (!tet.grid[y][x]) full = false;
+          if (full) {
+            tet.grid.splice(y, 1);
+            tet.grid.unshift(["", "", "", "", "", "", "", ""]);
+            cleared++;
+            y++;
+          }
+        }
+        if (cleared) {
+          tet.lines += cleared;
+          byId("tetScore").innerHTML = "Sor: " + tet.lines;
+          speak("Kész a sor!");
+        }
+        spawnTet();
+      }
+      function startTetris() {
+        var y, row;
+        tet = { grid: [], x: 3, y: 0, piece: null, color: "#ef4444", lines: 0 };
+        for (y = 0; y < 12; y++) {
+          row = [];
+          for (var x = 0; x < 8; x++) row.push("");
+          tet.grid.push(row);
+        }
+        byId("tetScore").innerHTML = "Sor: 0";
+        spawnTet();
+        if (tetLoop) clearInterval(tetLoop);
+        tetLoop = setInterval(tickTetris, 700);
+        drawTetris();
+      }
+      function tickTetris() {
+        if (!tet || currentScreen !== "tetris") return;
+        if (!tetHits(tet.x, tet.y + 1, tet.piece)) tet.y++;
+        else mergeTet();
+        drawTetris();
+      }
+      function moveTet(dx) {
+        if (!tet) return;
+        if (!tetHits(tet.x + dx, tet.y, tet.piece)) tet.x += dx;
+        drawTetris();
+      }
+      function dropTet() {
+        if (!tet) return;
+        if (!tetHits(tet.x, tet.y + 1, tet.piece)) tet.y++;
+        else mergeTet();
+        drawTetris();
+      }
+      function rotateTet() {
+        var next;
+        if (!tet) return;
+        next = rotateShape(tet.piece);
+        if (!tetHits(tet.x, tet.y, next)) tet.piece = next;
+        drawTetris();
+      }
+      function drawTetris() {
+        var c = byId("tetCanvas"), ctx = c.getContext("2d");
+        var cell = 32, ox = 32, oy = 18, x, y, r, col;
+        ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 320, 420);
+        for (y = 0; y < 12; y++) {
+          for (x = 0; x < 8; x++) {
+            ctx.fillStyle = tet.grid[y][x] || "#1e293b";
+            ctx.fillRect(ox + x * cell, oy + y * cell, cell - 2, cell - 2);
+          }
+        }
+        if (!tet.piece) return;
+        ctx.fillStyle = tet.color;
+        for (r = 0; r < tet.piece.length; r++) {
+          for (col = 0; col < tet.piece[r].length; col++) {
+            if (!tet.piece[r][col]) continue;
+            ctx.fillRect(ox + (tet.x + col) * cell, oy + (tet.y + r) * cell, cell - 2, cell - 2);
+          }
+        }
+      }
+
+      function startMaze(level) {
+        var map = MAZES[level % MAZES.length], r, c, ch;
+        maze = { level: level % MAZES.length, map: map, x: 1, y: 1, gx: 1, gy: 1 };
+        for (r = 0; r < map.length; r++) {
+          for (c = 0; c < map[r].length; c++) {
+            ch = map[r].charAt(c);
+            if (ch === "S") { maze.x = c; maze.y = r; }
+            if (ch === "G") { maze.gx = c; maze.gy = r; }
+          }
+        }
+        byId("mazeHint").innerHTML = "Vidd a cicát a csillaghoz!";
+        drawMaze();
+      }
+      function mazeWalkable(x, y) {
+        if (!maze) return false;
+        if (y < 0 || y >= maze.map.length) return false;
+        if (x < 0 || x >= maze.map[y].length) return false;
+        return maze.map[y].charAt(x) !== "#";
+      }
+      function moveMaze(dx, dy) {
+        var nx, ny;
+        if (!maze) return;
+        nx = maze.x + dx; ny = maze.y + dy;
+        if (!mazeWalkable(nx, ny)) { beep(180); return; }
+        maze.x = nx; maze.y = ny;
+        beep(620);
+        drawMaze();
+        if (maze.x === maze.gx && maze.y === maze.gy) {
+          speak("Ügyes vagy! Kijutottál!");
+          setTimeout(function () {
+            if (currentScreen === "maze") startMaze(maze.level + 1);
+          }, 1200);
+        }
+      }
+      function drawMaze() {
+        var c = byId("mazeCanvas"), ctx = c.getContext("2d");
+        var rows = maze.map.length, cols = maze.map[0].length;
+        var size = 36, ox = 18, oy = 18, r, col, ch;
+        ctx.fillStyle = "#fff7ed"; ctx.fillRect(0, 0, 360, 360);
+        for (r = 0; r < rows; r++) {
+          for (col = 0; col < cols; col++) {
+            ch = maze.map[r].charAt(col);
+            ctx.fillStyle = ch === "#" ? "#fb923c" : "#fffbeb";
+            ctx.fillRect(ox + col * size, oy + r * size, size - 2, size - 2);
+            if (ch === "G") {
+              ctx.fillStyle = "#eab308";
+              ctx.beginPath(); ctx.arc(ox + col * size + 17, oy + r * size + 17, 10, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+        }
+        ctx.fillStyle = "#f97316";
+        ctx.beginPath(); ctx.arc(ox + maze.x * size + 17, oy + maze.y * size + 17, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(ox + maze.x * size + 12, oy + maze.y * size + 13, 3, 3);
+        ctx.fillRect(ox + maze.x * size + 19, oy + maze.y * size + 13, 3, 3);
+      }
+
+      function setSkill(mode) {
+        skillMode = mode;
+        show(byId("skillMemory"), mode === "memory");
+        show(byId("skillShape"), mode === "shape");
+        show(byId("skillCount"), mode === "count");
+        if (mode === "memory") startMemory();
+        if (mode === "shape") startShape();
+        if (mode === "count") startCount();
+      }
+      function startMemory() {
+        var deck = MEM_ICONS.concat(MEM_ICONS), i, html = "", j, tmp;
+        for (i = deck.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp; }
+        memCards = deck; memOpen = []; memLock = false;
+        for (i = 0; i < deck.length; i++) html += '<div class="mem"><button type="button" data-mem="' + i + '">?</button></div>';
+        byId("memGrid").innerHTML = html;
+        byId("memHint").innerHTML = "Találd meg a párokat!";
+      }
+      function flipMem(idx) {
+        var btn, a, b;
+        if (memLock) return;
+        btn = document.querySelector('[data-mem="' + idx + '"]');
+        if (!btn || btn.className.indexOf("open") !== -1) return;
+        btn.className = "open";
+        btn.innerHTML = memCards[idx];
+        memOpen.push(idx);
+        if (memOpen.length === 2) {
+          a = memOpen[0]; b = memOpen[1];
+          if (memCards[a] === memCards[b]) { speak("Ügyes vagy! Ez egy pár!"); memOpen = []; }
+          else {
+            memLock = true;
+            setTimeout(function () {
+              document.querySelector('[data-mem="' + a + '"]').className = "";
+              document.querySelector('[data-mem="' + a + '"]').innerHTML = "?";
+              document.querySelector('[data-mem="' + b + '"]').className = "";
+              document.querySelector('[data-mem="' + b + '"]').innerHTML = "?";
+              memOpen = []; memLock = false;
+            }, 700);
+          }
+        }
+      }
+      function startShape() {
+        var target = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+        var html = "", i, opts = SHAPES.slice(0);
+        byId("shapeAsk").setAttribute("data-target", target);
+        byId("shapeAsk").innerHTML = "Keresd meg: " + target;
+        opts.sort(function () { return Math.random() - 0.5; });
+        for (i = 0; i < opts.length; i++) html += '<div class="choice"><button type="button" data-shape="' + opts[i] + '">' + opts[i] + "</button></div>";
+        byId("shapeChoices").innerHTML = html;
+        speak("Keresd meg: " + target);
+      }
+      function startCount() {
+        var n = 1 + Math.floor(Math.random() * 5), i, html = "", apples = "";
+        byId("countAsk").setAttribute("data-n", String(n));
+        for (i = 0; i < n; i++) apples += "● ";
+        byId("countStage").innerHTML = apples;
+        for (i = 1; i <= 5; i++) html += '<div class="choice"><button type="button" data-count="' + i + '">' + i + "</button></div>";
+        byId("countChoices").innerHTML = html;
+        speak("Hány pöttyöt látsz?");
+      }
+
+      function onClick(e) {
+        var t = e.target;
+        while (t && t !== document.body) {
+          if (t.getAttribute && t.getAttribute("data-game")) { beep(660); setScreen(t.getAttribute("data-game")); return; }
+          if (t.getAttribute && t.getAttribute("data-abc")) {
+            abcIndex = parseInt(t.getAttribute("data-abc"), 10);
+            renderLetters();
+            speak(letterPhrase(letterList()[abcIndex]));
+            return;
+          }
+          if (t.getAttribute && t.getAttribute("data-quiz")) {
+            if (t.getAttribute("data-quiz") === quizTarget.char) { speak("Ügyes vagy! Helyes!"); setTimeout(startQuiz, 1100); }
+            else speak("Próbáld újra!");
+            return;
+          }
+          if (t.getAttribute && t.getAttribute("data-pic")) {
+            currentPic = t.getAttribute("data-pic"); colorState = {}; renderColoring(); beep(500); return;
+          }
+          if (t.getAttribute && t.getAttribute("data-color")) {
+            currentColor = t.getAttribute("data-color"); drawErase = false; speak(t.getAttribute("data-name")); renderPalette(); return;
+          }
+          if (t.getAttribute && t.getAttribute("data-part")) {
+            colorState[t.getAttribute("data-part")] = currentColor;
+            t.setAttribute("fill", currentColor); beep(620); return;
+          }
+          if (t.getAttribute && t.getAttribute("data-piece") !== null && t.getAttribute("data-piece") !== undefined && t.className.indexOf("piece") !== -1) {
+            puzzleSel = parseInt(t.getAttribute("data-piece"), 10);
+            speak("Most koppints a kép helyére!");
+            return;
+          }
+          if (t.getAttribute && t.getAttribute("data-slot")) { placePiece(parseInt(t.getAttribute("data-slot"), 10)); return; }
+          if (t.getAttribute && t.getAttribute("data-skill")) { setSkill(t.getAttribute("data-skill")); return; }
+          if (t.getAttribute && t.getAttribute("data-mem")) { flipMem(parseInt(t.getAttribute("data-mem"), 10)); return; }
+          if (t.getAttribute && t.getAttribute("data-shape")) {
+            if (t.getAttribute("data-shape") === byId("shapeAsk").getAttribute("data-target")) { speak("Ügyes vagy! Helyes!"); setTimeout(startShape, 1000); }
+            else speak("Próbáld újra!");
+            return;
+          }
+          if (t.getAttribute && t.getAttribute("data-count")) {
+            if (t.getAttribute("data-count") === byId("countAsk").getAttribute("data-n")) { speak("Ügyes vagy! Helyes!"); setTimeout(startCount, 1000); }
+            else speak("Próbáld újra!");
+            return;
+          }
+          if (t.getAttribute && t.getAttribute("data-block")) { paintBlock(parseInt(t.getAttribute("data-block"), 10)); return; }
+          if (t.getAttribute && t.getAttribute("data-brush")) {
+            drawSize = parseInt(t.getAttribute("data-brush"), 10);
+            drawErase = false;
+            beep(500);
+            return;
+          }
+          t = t.parentNode;
+        }
+      }
+
+      function init() {
+        var drawCanvas = byId("drawCanvas");
+        renderPalette();
+        byId("btnSound").onclick = function () {
+          soundOn = !soundOn;
+          byId("btnSound").innerHTML = soundOn ? "Hang Be" : "Néma";
+          if (!soundOn) {
+            stopVoice();
+          } else speak("A hang be van kapcsolva.");
+        };
+        byId("btnMenu").onclick = function () { setScreen("menu"); };
+        byId("tabLetters").onclick = function () { abcMode = "letters"; abcIndex = 0; renderLetters(); speak(letterPhrase(letterList()[abcIndex])); };
+        byId("tabNumbers").onclick = function () { abcMode = "numbers"; abcIndex = 0; renderLetters(); speak(letterPhrase(letterList()[abcIndex])); };
+        byId("tabQuiz").onclick = function () { abcMode = "quiz"; renderLetters(); startQuiz(); };
+        byId("abcHero").onclick = function () { speak(letterPhrase(letterList()[abcIndex])); };
+        byId("abcSpeak").onclick = function () { speak(letterPhrase(letterList()[abcIndex])); };
+        byId("abcPrev").onclick = function () { abcIndex = (abcIndex + letterList().length - 1) % letterList().length; renderLetters(); speak(letterPhrase(letterList()[abcIndex])); };
+        byId("abcNext").onclick = function () { abcIndex = (abcIndex + 1) % letterList().length; renderLetters(); speak(letterPhrase(letterList()[abcIndex])); };
+        byId("puzzleNew").onclick = function () { newPuzzle(); };
+        byId("btnResetColor").onclick = function () { colorState = {}; renderColoring(); };
+        byId("btnClearDraw").onclick = function () { startDraw(); };
+        byId("btnEraser").onclick = function () { drawErase = true; renderPalette(); beep(420); };
+        byId("btnClearBlocks").onclick = function () { startBlocks(); };
+        byId("invLeft").onclick = function () { if (inv) inv.x = Math.max(10, inv.x - 28); };
+        byId("invRight").onclick = function () { if (inv) inv.x = Math.min(424, inv.x + 28); };
+        byId("invFire").onclick = function () { if (inv && inv.cool === 0) { inv.bullets.push({ x: inv.x + 21, y: 376 }); inv.cool = 8; beep(400); } };
+        byId("raceLeft").onclick = function () { if (race) race.x = Math.max(20, race.x - 36); };
+        byId("raceRight").onclick = function () { if (race) race.x = Math.min(414, race.x + 36); };
+        byId("tetLeft").onclick = function () { moveTet(-1); };
+        byId("tetRight").onclick = function () { moveTet(1); };
+        byId("tetRot").onclick = function () { rotateTet(); };
+        byId("tetDown").onclick = function () { dropTet(); };
+        byId("mazeUp").onclick = function () { moveMaze(0, -1); };
+        byId("mazeDown").onclick = function () { moveMaze(0, 1); };
+        byId("mazeLeft").onclick = function () { moveMaze(-1, 0); };
+        byId("mazeRight").onclick = function () { moveMaze(1, 0); };
+        drawCanvas.addEventListener("mousedown", onDrawStart, false);
+        drawCanvas.addEventListener("mousemove", onDrawMove, false);
+        drawCanvas.addEventListener("mouseup", onDrawEnd, false);
+        drawCanvas.addEventListener("mouseleave", onDrawEnd, false);
+        drawCanvas.addEventListener("touchstart", onDrawStart, false);
+        drawCanvas.addEventListener("touchmove", onDrawMove, false);
+        drawCanvas.addEventListener("touchend", onDrawEnd, false);
+        document.body.addEventListener("click", onClick, false);
+        window.ovisBack = function () {
+          if (currentScreen !== "menu") setScreen("menu");
+        };
+        (function () {
+          var holdTimer = null;
+          var brand = byId("brandTitle");
+          function startHold() {
+            holdTimer = setTimeout(function () {
+              if (window.OvisParent && window.OvisParent.openSettings) window.OvisParent.openSettings();
+            }, 4000);
+          }
+          function cancelHold() {
+            if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+          }
+          brand.addEventListener("touchstart", startHold, false);
+          brand.addEventListener("touchend", cancelHold, false);
+          brand.addEventListener("touchcancel", cancelHold, false);
+          brand.addEventListener("mousedown", startHold, false);
+          brand.addEventListener("mouseup", cancelHold, false);
+          brand.addEventListener("mouseleave", cancelHold, false);
+        })();
+        setScreen("menu");
+        speak("Szia! Válassz játékot!");
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, false);
+      else init();
+    })();
+  </script>
+</body>
+</html>
