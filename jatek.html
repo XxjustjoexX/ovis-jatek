@@ -35,6 +35,7 @@
     .site-foot p { margin: 4px 0; }
     .site-foot .studio { font-size: 18px; }
     .site-foot a { color: #fff; text-decoration: underline; }
+    .hit-count { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
     .grid { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -6px; }
     .cell { width: 50%; padding: 6px; }
     .game-btn {
@@ -1260,6 +1261,17 @@
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, false);
       else init();
     })();
+  </script>
+  <script>
+    if (location.hostname === "xxjustjoexx.github.io") {
+      var hit = document.createElement("img");
+      hit.className = "hit-count";
+      hit.alt = "";
+      hit.width = 1;
+      hit.height = 1;
+      hit.src = "https://hits.sh/xxjustjoexx.github.io/ovis-jatek/jatek.html.svg";
+      document.body.appendChild(hit);
+    }
   </script>
 </body>
 </html>

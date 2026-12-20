@@ -119,6 +119,7 @@
     footer .small { font-size: 14px; opacity: .9; margin-top: 6px; }
     footer .studio { margin-top: 14px; font-size: 20px; }
     footer a { color: #fff; text-decoration: underline; }
+    .hit-count { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
     @media (min-width: 640px) {
       h1 { font-size: 48px; }
       .subtitle { font-size: 20px; }
@@ -233,6 +234,18 @@
     <p class="studio">-LeIeL Studio-</p>
     <p>Minden jog fenntartva!</p>
     <p><a href="https://leielpalm.wixsite.com/leielcare" target="_blank" rel="noopener">További alkalmazások</a></p>
+    <p class="small"><a href="https://hits.sh/xxjustjoexx.github.io/ovis-jatek/" target="_blank" rel="noopener">Infóoldal látogatói</a> · <a href="https://hits.sh/xxjustjoexx.github.io/ovis-jatek/jatek.html/" target="_blank" rel="noopener">Játék látogatói</a></p>
   </footer>
+  <script>
+    if (location.hostname === "xxjustjoexx.github.io") {
+      var hit = document.createElement("img");
+      hit.className = "hit-count";
+      hit.alt = "";
+      hit.width = 1;
+      hit.height = 1;
+      hit.src = "https://hits.sh/xxjustjoexx.github.io/ovis-jatek.svg";
+      document.body.appendChild(hit);
+    }
+  </script>
 </body>
 </html>
